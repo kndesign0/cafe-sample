@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کافه روستد</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Vazirmatn:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Vazirmatn',sans-serif;background:#1a1208;color:#e8d5b0;direction:rtl}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;border-bottom:1px solid #3a2a10;position:sticky;top:0;background:#1a1208cc;backdrop-filter:blur(8px);z-index:10}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:#c8963e;letter-spacing:2px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:#b89a6a;text-decoration:none;font-size:0.9rem;transition:color 0.3s}
+.nav-links a:hover{color:#c8963e}
+.hero{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;background:radial-gradient(ellipse at center,#2d1f0a 0%,#1a1208 70%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8963e' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-content{position:relative;z-index:1}
+.hero-tag{display:inline-block;border:1px solid #c8963e55;color:#c8963e;font-size:0.75rem;padding:0.4rem 1.2rem;border-radius:20px;letter-spacing:3px;margin-bottom:2rem;text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);color:#f0e0c0;line-height:1.2;margin-bottom:1.5rem}
+.hero h1 span{color:#c8963e;display:block}
+.hero p{font-size:1.1rem;color:#9a8060;max-width:500px;margin:0 auto 2.5rem;line-height:1.8}
+.btn-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:#c8963e;color:#1a1208;padding:0.85rem 2.2rem;border:none;border-radius:4px;font-family:'Vazirmatn',sans-serif;font-size:0.95rem;font-weight:500;cursor:pointer;transition:all 0.3s}
+.btn-primary:hover{background:#e0a84a;transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:#c8963e;padding:0.85rem 2.2rem;border:1px solid #c8963e55;border-radius:4px;font-family:'Vazirmatn',sans-serif;font-size:0.95rem;cursor:pointer;transition:all 0.3s}
+.btn-secondary:hover{border-color:#c8963e;background:#c8963e11}
+.section{padding:5rem 3rem;max-width:1100px;margin:0 auto}
+.section-tag{color:#c8963e;font-size:0.8rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem}
+.section-title{font-family:'Playfair Display',serif;font-size:2.2rem;color:#f0e0c0;margin-bottom:1rem}
+.section-sub{color:#7a6a50;font-size:1rem;line-height:1.8;max-width:500px}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem}
+.menu-card{background:#231810;border:1px solid #3a2a1055;border-radius:8px;padding:1.5rem;transition:all 0.3s;cursor:pointer}
+.menu-card:hover{border-color:#c8963e55;transform:translateY(-4px)}
+.menu-icon{font-size:2rem;margin-bottom:1rem}
+.menu-name{font-family:'Playfair Display',serif;font-size:1.2rem;color:#e8d5b0;margin-bottom:0.5rem}
+.menu-desc{font-size:0.85rem;color:#7a6a50;line-height:1.7;margin-bottom:1rem}
+.menu-price{color:#c8963e;font-size:1rem;font-weight:500}
+.divider{width:100%;height:1px;background:linear-gradient(to left,transparent,#3a2a10,transparent);margin:1rem 0}
+.about-section{background:#1e1509;padding:5rem 3rem}
+.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-visual{background:#2d1f0a;border-radius:12px;height:320px;display:flex;align-items:center;justify-content:center;font-size:5rem;border:1px solid #3a2a10}
+.about-text .section-sub{max-width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.stat{text-align:center;padding:1rem;background:#231810;border-radius:6px}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;color:#c8963e}
+.stat-label{font-size:0.75rem;color:#7a6a50;margin-top:0.3rem}
+.hours-section{padding:4rem 3rem;max-width:1100px;margin:0 auto}
+.hours-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.hour-card{background:#231810;border:1px solid #3a2a1055;border-radius:8px;padding:1.5rem;text-align:center}
+.hour-day{color:#c8963e;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem}
+.hour-time{font-family:'Playfair Display',serif;font-size:1.1rem;color:#e8d5b0}
+footer{background:#120d06;border-top:1px solid #3a2a10;padding:3rem;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.8rem;color:#c8963e;margin-bottom:1rem}
+.footer-text{color:#5a4a35;font-size:0.85rem;line-height:1.8}
+@media(max-width:700px){
+  nav{padding:1rem 1.5rem}.nav-links{gap:1rem}
+  .section{padding:3rem 1.5rem}.about-inner{grid-template-columns:1fr}
+  .about-visual{height:200px}.hours-section{padding:3rem 1.5rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Roasted</div>
+  <ul class="nav-links">
+    <li><a href="#">منو</a></li>
+    <li><a href="#">درباره ما</a></li>
+    <li><a href="#">ساعات کاری</a></li>
+    <li><a href="#">تماس</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">از سال ۱۳۹۵</div>
+    <h1>جایی برای<span>لحظه‌های آرام</span></h1>
+    <p>قهوه‌ای که با دقت برشته شده، فضایی که برای استراحت ساخته شده. کافه روستد، جایی برای تجربه‌ای متفاوت.</p>
+    <div class="btn-group">
+      <button class="btn-primary">مشاهده منو</button>
+      <button class="btn-secondary">رزرو میز</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-tag">منوی ما</div>
+  <div class="section-title">نوشیدنی‌های ویژه</div>
+  <p class="section-sub">هر فنجان با بهترین دانه‌های قهوه از سراسر جهان تهیه می‌شود.</p>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-icon">☕</div>
+      <div class="menu-name">اسپرسو کلاسیک</div>
+      <p class="menu-desc">دانه‌های برزیلی با برشته‌کاری تیره، طعمی غنی و ماندگار</p>
+      <div class="menu-price">۴۵،۰۰۰ تومان</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🥛</div>
+      <div class="menu-name">لاته کارامل</div>
+      <p class="menu-desc">اسپرسو دوبل با شیر بخارپز و سس کارامل دست‌ساز</p>
+      <div class="menu-price">۶۵،۰۰۰ تومان</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🍫</div>
+      <div class="menu-name">موکا ویژه</div>
+      <p class="menu-desc">ترکیب اسپرسو، شکلات تلخ بلژیکی و شیر کف‌دار</p>
+      <div class="menu-price">۷۰،۰۰۰ تومان</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🌿</div>
+      <div class="menu-name">ماچا لاته</div>
+      <p class="menu-desc">پودر ماچای اصیل ژاپنی با شیر بادام و عسل طبیعی</p>
+      <div class="menu-price">۷۵،۰۰۰ تومان</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="about-section">
+  <div class="about-inner">
+    <div class="about-visual">☕</div>
+    <div class="about-text">
+      <div class="section-tag">داستان ما</div>
+      <div class="section-title">عشق به قهوه، از دانه تا فنجان</div>
+      <p class="section-sub">کافه روستد در سال ۱۳۹۵ با یک ایده ساده شروع شد: قهوه‌ای بهتر، فضایی گرم‌تر. امروز ما همچنان به همان ارزش‌ها پایبندیم.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-num">+۵۰۰۰</div><div class="stat-label">مشتری ثابت</div></div>
+        <div class="stat"><div class="stat-num">۸</div><div class="stat-label">سال تجربه</div></div>
+        <div class="stat"><div class="stat-num">+۳۰</div><div class="stat-label">نوشیدنی</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hours-section">
+  <div class="section-tag">ساعات کاری</div>
+  <div class="section-title">هر روز منتظریم</div>
+  <div class="hours-grid">
+    <div class="hour-card"><div class="hour-day">شنبه - چهارشنبه</div><div class="hour-time">۸:۰۰ — ۲۲:۰۰</div></div>
+    <div class="hour-card"><div class="hour-day">پنجشنبه</div><div class="hour-time">۸:۰۰ — ۲۳:۳۰</div></div>
+    <div class="hour-card"><div class="hour-day">جمعه</div><div class="hour-time">۱۰:۰۰ — ۲۳:۳۰</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Roasted</div>
+  <p class="footer-text">تهران، خیابان ولیعصر، پلاک ۱۲۴<br>تلفن: ۰۲۱-۸۸۱۲۳۴۵۶</p>
+</footer>
+</body>
+</html>
